@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="header">
+        <h2>秋招简历填充助手</h2>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="basic">基本信息</div>
+            <div class="tab" data-tab="education">教育经历</div>
+            <div class="tab" data-tab="experience">经历与技能</div>
+            <div class="tab" data-tab="settings">设置</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div id="basic" class="tab-content active">
+            <div class="section">
+                <label>姓名</label>
+                <input type="text" id="name" placeholder="请输入姓名">
+            </div>
+
+            <div class="section">
+                <label>电话</label>
+                <input type="tel" id="phone" placeholder="请输入手机号码">
+            </div>
+
+            <div class="section">
+                <label>邮箱</label>
+                <input type="email" id="email" placeholder="请输入邮箱地址">
+            </div>
+
+            <div class="section">
+                <label>身份证号</label>
+                <input type="text" id="idCard" placeholder="请输入身份证号码">
+            </div>
+
+            <div class="section">
+                <label>期望工作地点</label>
+                <input type="text" id="location" placeholder="例如：上海、杭州">
+            </div>
+        </div>
+
+        <div id="education" class="tab-content">
+            <div class="section">
+                <label>最高学历学校</label>
+                <input type="text" id="school" placeholder="请输入学校名称">
+            </div>
+
+            <div class="section">
+                <label>专业</label>
+                <input type="text" id="major" placeholder="请输入专业">
+            </div>
+
+            <div class="section">
+                <label>学历</label>
+                <select id="educationLevel">
+                    <option value="博士">博士</option>
+                    <option value="MBA">MBA</option>
+                    <option value="硕士">硕士</option>
+                    <option value="本科">本科</option>
+                    <option value="大专">大专</option>
+                    <option value="高中">高中</option>
+                    <option value="专职">专职</option>
+                    <option value="初中">初中</option>
+                    <option value="小学">小学</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <label>毕业时间（结束时间）</label>
+                <input type="text" id="graduation" placeholder="例如：2025-09 或 2025.09">
+                <div style="font-size: 11px; color: #666; margin-top: 4px;">
+                    格式：YYYY-MM 或 YYYY.MM，例如 2025-09 表示 2025年9月
+                </div>
+            </div>
+
+            <div class="section">
+                <label>教育经历详情</label>
+                <textarea id="educationDetail" placeholder="可填写多段教育经历"></textarea>
+            </div>
+        </div>
+
+        <div id="experience" class="tab-content">
+            <div class="section">
+                <label>实习经历</label>
+                <textarea id="internship" placeholder="填写实习经历"></textarea>
+            </div>
+
+            <div class="section">
+                <label>项目经历</label>
+                <textarea id="projects" placeholder="填写项目经历"></textarea>
+            </div>
+
+            <div class="section">
+                <label>技能特长</label>
+                <textarea id="skills" placeholder="填写技能特长"></textarea>
+            </div>
+
+            <div class="section">
+                <label>自我评价</label>
+                <textarea id="selfEvaluation" placeholder="填写自我评价"></textarea>
+            </div>
+        </div>
+
+        <div id="settings" class="tab-content">
+            <div class="section">
+                <div class="setting-item">
+                    <div class="setting-label">自动填充检测</div>
+                    <div class="setting-control">
+                        <select id="autoDetect">
+                            <option value="enabled">启用</option>
+                            <option value="disabled">禁用</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">填充前确认</div>
+                    <div class="setting-control">
+                        <select id="confirmBeforeFill">
+                            <option value="enabled">启用</option>
+                            <option value="disabled">禁用</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">填充后提示</div>
+                    <div class="setting-control">
+                        <select id="showFillResult">
+                            <option value="enabled">启用</option>
+                            <option value="disabled">禁用</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button id="saveSettings">保存设置</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button id="save">保存信息</button>
+        <button id="fill">填充当前页面</button>
+        <div class="status" id="status"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
